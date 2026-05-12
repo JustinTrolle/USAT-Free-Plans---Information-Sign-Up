@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA Triathlon Free Training Peaks Programs — Athlete Profile</title>
+<style>
+  :root {
+    --usat-red:        #A80C34;
+    --usat-red-hover:  #8A0A2B;
+    --usat-blue:       #002A5C;
+    --usat-blue-dark:  #001F47;
+    --usat-white:      #FFFFFF;
+    --usat-black:      #000000;
+    --usat-gray-dark:  #1A1A1A;
+    --usat-gray-mid:   #4A4A4A;
+    --usat-gray-light: #F2F2F2;
+    --usat-gray-border:#CCCCCC;
+    --usat-red-tint:   #F5E0E5;
+    --usat-blue-tint:  #E6EAF0;
+
+    --font-heading: "Arial Black", Impact, sans-serif;
+    --font-body:    Arial, Helvetica, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--usat-gray-light);
+    font-family: var(--font-body);
+    color: var(--usat-gray-dark);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--usat-white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* Header */
+  .header {
+    background: var(--usat-blue);
+    color: var(--usat-white);
+    padding: 32px 40px;
+  }
+  .header .eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--usat-white);
+    opacity: 0.85;
+    margin: 0 0 8px 0;
+  }
+  .header h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin: 0 0 8px 0;
+    line-height: 1.15;
+  }
+  .header .subtitle {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  /* Intro */
+  .intro {
+    padding: 28px 40px;
+    background: var(--usat-blue-tint);
+    border-bottom: 4px solid var(--usat-red);
+  }
+  .intro p {
+    margin: 0;
+    color: var(--usat-gray-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Form */
+  form {
+    padding: 32px 40px 40px;
+  }
+
+  .section {
+    margin-bottom: 32px;
+  }
+  .section:last-of-type { margin-bottom: 0; }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--usat-blue);
+    margin: 0 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--usat-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .row.single { grid-template-columns: 1fr; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: var(--usat-gray-dark);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  label .req { color: var(--usat-red); margin-left: 2px; }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--usat-gray-mid);
+    margin: -2px 0 6px 0;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--font-body);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--usat-gray-dark);
+    background: var(--usat-white);
+    border: 1px solid var(--usat-gray-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--usat-blue);
+    box-shadow: 0 0 0 2px rgba(0,42,92,0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23002A5C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .conditional {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: var(--usat-red-tint);
+    border-left: 3px solid var(--usat-red);
+    border-radius: 4px;
+  }
+  .conditional.active { display: block; }
+  .conditional label { margin-top: 0; }
+
+  /* Rank section */
+  .rank-help {
+    font-size: 0.85rem;
+    color: var(--usat-gray-mid);
+    margin: 0 0 12px 0;
+    font-style: italic;
+  }
+
+  /* Submit */
+  .submit-wrap {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--usat-gray-border);
+  }
+  button.submit {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--usat-red);
+    color: var(--usat-white);
+    border: none;
+    border-radius: 4px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: background 0.15s;
+    width: 100%;
+    max-width: 320px;
+  }
+  button.submit:hover:not(:disabled) {
+    background: var(--usat-red-hover);
+  }
+  button.submit:disabled {
+    background: var(--usat-gray-mid);
+    cursor: not-allowed;
+  }
+
+  .submit-note {
+    font-size: 0.85rem;
+    color: var(--usat-gray-mid);
+    margin: 10px 0 0 0;
+  }
+
+  /* Status messages */
+  .status {
+    display: none;
+    padding: 16px;
+    margin: 16px 0 0 0;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .status.show { display: block; }
+  .status.success {
+    background: var(--usat-blue-tint);
+    border-left: 4px solid var(--usat-blue);
+    color: var(--usat-blue);
+  }
+  .status.error {
+    background: var(--usat-red-tint);
+    border-left: 4px solid var(--usat-red);
+    color: var(--usat-red);
+  }
+
+  /* Success state */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 40px;
+  }
+  .success-screen.show { display: block; }
+  .success-screen h2 {
+    font-family: var(--font-heading);
+    color: var(--usat-blue);
+    font-size: 1.8rem;
+    margin: 0 0 12px 0;
+  }
+  .success-screen p {
+    color: var(--usat-gray-dark);
+    margin: 0 0 8px 0;
+  }
+  .checkmark {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--usat-red);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 16px;
+    font-family: var(--font-heading);
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--usat-blue-dark);
+    color: var(--usat-white);
+    padding: 20px 40px;
+    font-size: 0.85rem;
+    text-align: center;
+    opacity: 0.9;
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .header, .intro, form, .footer { padding-left: 20px; padding-right: 20px; }
+    .header h1 { font-size: 1.5rem; }
+    .row, .row.three { grid-template-columns: 1fr; }
+    button.submit { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="header">
+    <p class="eyebrow">USA Triathlon · Free Training Peaks Programs</p>
+    <h1>Athlete Support Profile</h1>
+    <p class="subtitle">Help us tailor your training experience</p>
+  </div>
+
+  <div class="intro">
+    <p>The information you provide will help us tailor what is most important to you — and ensure that, should you need additional support, we have what we need to help you reach your goals.</p>
+  </div>
+
+  <form id="athleteForm" novalidate>
+
+    <!-- ABOUT YOU -->
+    <div class="section">
+      <h2 class="section-title">About You</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First Name<span class="req">*</span></label>
+          <input type="text" id="firstName" name="firstName" required>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name<span class="req">*</span></label>
+          <input type="text" id="lastName" name="lastName" required>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="field">
+          <label for="age">Age<span class="req">*</span></label>
+          <input type="number" id="age" name="age" min="13" max="100" required>
+        </div>
+        <div class="field">
+          <label for="gender">Gender<span class="req">*</span></label>
+          <select id="gender" name="gender" required>
+            <option value="">Select…</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer to self-describe</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="state">State<span class="req">*</span></label>
+          <select id="state" name="state" required>
+            <option value="">Select…</option>
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+            <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+            <option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option>
+            <option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option>
+            <option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option>
+            <option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option>
+            <option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option>
+            <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option>
+            <option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option>
+            <option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+            <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option>
+            <option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option>
+            <option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+            <option>Outside the U.S.</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAINING BACKGROUND -->
+    <div class="section">
+      <h2 class="section-title">Training Background</h2>
+
+      <div class="row three">
+        <div class="field">
+          <label for="hoursPerWeek">Hours / Week<span class="req">*</span></label>
+          <p class="hint">Typical training hours per week</p>
+          <input type="number" id="hoursPerWeek" name="hoursPerWeek" min="0" max="40" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="yearsTraining">Years Training<span class="req">*</span></label>
+          <p class="hint">Years in endurance sport</p>
+          <input type="number" id="yearsTraining" name="yearsTraining" min="0" max="60" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="racesPerYear">Races / Year<span class="req">*</span></label>
+          <p class="hint">Typical number of races</p>
+          <input type="number" id="racesPerYear" name="racesPerYear" min="0" max="50" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Rank Your Disciplines<span class="req">*</span></label>
+        <p class="rank-help">Rank Swim, Bike, and Run from 1 (strongest) to 3 (weakest). Each rank can only be used once.</p>
+      </div>
+
+      <div class="row three">
+        <div class="field">
+          <label for="swimRank">Swim</label>
+          <select id="swimRank" name="swimRank" class="rank-select" required>
+            <option value="">Rank…</option>
+            <option value="1">1 — Strongest</option>
+            <option value="2">2</option>
+            <option value="3">3 — Weakest</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bikeRank">Bike</label>
+          <select id="bikeRank" name="bikeRank" class="rank-select" required>
+            <option value="">Rank…</option>
+            <option value="1">1 — Strongest</option>
+            <option value="2">2</option>
+            <option value="3">3 — Weakest</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="runRank">Run</label>
+          <select id="runRank" name="runRank" class="rank-select" required>
+            <option value="">Rank…</option>
+            <option value="1">1 — Strongest</option>
+            <option value="2">2</option>
+            <option value="3">3 — Weakest</option>
+          </select>
+        </div>
+      </div>
+      <div id="rankError" class="status error" style="margin-top: 8px;"></div>
+    </div>
+
+    <!-- A RACE -->
+    <div class="section">
+      <h2 class="section-title">Your "A" Race</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="raceName">Goal "A" Race Name<span class="req">*</span></label>
+          <input type="text" id="raceName" name="raceName" placeholder="e.g., Boulder 70.3" required>
+        </div>
+        <div class="field">
+          <label for="raceLength">Race Length<span class="req">*</span></label>
+          <select id="raceLength" name="raceLength" required>
+            <option value="">Select…</option>
+            <option>Sprint</option>
+            <option>Olympic</option>
+            <option>70.3</option>
+            <option>140.6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="raceGoal">Race Goal<span class="req">*</span></label>
+          <p class="hint">What does success look like? (e.g., finish, podium, qualify, PR)</p>
+          <input type="text" id="raceGoal" name="raceGoal" required>
+        </div>
+        <div class="field">
+          <label for="raceGoalTime">Race Goal Time</label>
+          <p class="hint">Optional — leave blank if you don't have one</p>
+          <input type="text" id="raceGoalTime" name="raceGoalTime" placeholder="e.g., 5:30:00">
+        </div>
+      </div>
+    </div>
+
+    <!-- INJURY & COACHING -->
+    <div class="section">
+      <h2 class="section-title">Injury &amp; Coaching History</h2>
+
+      <div class="row single">
+        <div class="field">
+          <label for="recentInjury">Have you had a training-related injury in the past 3 months?<span class="req">*</span></label>
+          <select id="recentInjury" name="recentInjury" required>
+            <option value="">Select…</option>
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+
+          <div class="conditional" id="injuryDetail">
+            <label for="injuryDescription">What was the injury?<span class="req">*</span></label>
+            <textarea id="injuryDescription" name="injuryDescription" placeholder="Briefly describe the injury, when it happened, and current status…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="row single">
+        <div class="field">
+          <label for="usedUsatCoach">Have you worked with a USA Triathlon Certified Coach before?<span class="req">*</span></label>
+          <select id="usedUsatCoach" name="usedUsatCoach" required>
+            <option value="">Select…</option>
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+
+          <div class="conditional" id="coachDetail">
+            <label for="coachExperience">What was your overall experience like, and why?<span class="req">*</span></label>
+            <textarea id="coachExperience" name="coachExperience" placeholder="What worked, what didn't, what you'd want next time…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL -->
+    <div class="section">
+      <h2 class="section-title">Anything Else?</h2>
+      <div class="row single">
+        <div class="field">
+          <label for="additionalNotes">Additional Notes</label>
+          <p class="hint">Anything that may help us understand you better as an athlete — life schedule, past experiences, specific concerns, motivation, etc.</p>
+          <textarea id="additionalNotes" name="additionalNotes" rows="5"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit" id="submitBtn">Submit Profile</button>
+      <p class="submit-note">Fields marked with <span style="color: var(--usat-red);">*</span> are required.</p>
+      <div id="formStatus" class="status"></div>
+    </div>
+
+  </form>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="checkmark">✓</div>
+    <h2>Thank You!</h2>
+    <p>Your athlete profile has been received.</p>
+    <p>We'll use this to tailor the support and resources we share with you as part of the USA Triathlon Free Training Peaks Programs.</p>
+  </div>
+
+  <div class="footer">
+    USA Triathlon · National Governing Body for Triathlon in the United States
+  </div>
+
+</div>
+
+<script>
+  // ============================================================
+  // CONFIGURATION — paste your Google Apps Script Web App URL here
+  // ============================================================
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwB0Xhe0PadYubeyF6PeYa7ttmYh7TNXBcjrXp4nmXSpG5W-hvvqWHeSMO032r46VR3gg/exec';
+  // ============================================================
+
+  const form = document.getElementById('athleteForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formStatus = document.getElementById('formStatus');
+  const successScreen = document.getElementById('successScreen');
+  const rankError = document.getElementById('rankError');
+
+  // Conditional fields
+  document.getElementById('recentInjury').addEventListener('change', function(e) {
+    const detail = document.getElementById('injuryDetail');
+    const textarea = document.getElementById('injuryDescription');
+    if (e.target.value === 'Yes') {
+      detail.classList.add('active');
+      textarea.setAttribute('required', 'required');
+    } else {
+      detail.classList.remove('active');
+      textarea.removeAttribute('required');
+      textarea.value = '';
+    }
+  });
+
+  document.getElementById('usedUsatCoach').addEventListener('change', function(e) {
+    const detail = document.getElementById('coachDetail');
+    const textarea = document.getElementById('coachExperience');
+    if (e.target.value === 'Yes') {
+      detail.classList.add('active');
+      textarea.setAttribute('required', 'required');
+    } else {
+      detail.classList.remove('active');
+      textarea.removeAttribute('required');
+      textarea.value = '';
+    }
+  });
+
+  // Live validation of discipline ranks — must be 1, 2, 3 with no duplicates
+  function validateRanks() {
+    const s = document.getElementById('swimRank').value;
+    const b = document.getElementById('bikeRank').value;
+    const r = document.getElementById('runRank').value;
+    rankError.classList.remove('show');
+    rankError.textContent = '';
+    if (!s || !b || !r) return true; // wait until all filled
+    const vals = [s, b, r];
+    const unique = new Set(vals);
+    if (unique.size !== 3) {
+      rankError.textContent = 'Each rank (1, 2, 3) must be used exactly once across Swim, Bike, and Run.';
+      rankError.classList.add('show');
+      return false;
+    }
+    return true;
+  }
+
+  document.querySelectorAll('.rank-select').forEach(sel => {
+    sel.addEventListener('change', validateRanks);
+  });
+
+  // Submit
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    formStatus.classList.remove('show', 'success', 'error');
+
+    // Validate ranks before submit
+    if (!validateRanks()) {
+      formStatus.textContent = 'Please fix the discipline ranking before submitting.';
+      formStatus.classList.add('show', 'error');
+      return;
+    }
+    const s = document.getElementById('swimRank').value;
+    const b = document.getElementById('bikeRank').value;
+    const r = document.getElementById('runRank').value;
+    if (!s || !b || !r) {
+      rankError.textContent = 'Please rank all three disciplines (Swim, Bike, Run).';
+      rankError.classList.add('show');
+      return;
+    }
+
+    // Native required-field check
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (SCRIPT_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      formStatus.textContent = 'Form is not yet connected — the Google Apps Script URL has not been set.';
+      formStatus.classList.add('show', 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    try {
+      const formData = new FormData(form);
+      // URLSearchParams avoids CORS preflight against Apps Script web apps
+      const body = new URLSearchParams(formData);
+
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: body
+      });
+
+      if (!response.ok) throw new Error('Server returned ' + response.status);
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message || 'Submission failed');
+
+      // Hide form, show success
+      form.style.display = 'none';
+      successScreen.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      console.error(err);
+      formStatus.textContent = 'There was a problem submitting your profile. Please try again or contact USA Triathlon support.';
+      formStatus.classList.add('show', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Profile';
+    }
+  });
+</script>
+
+</body>
+</html>
